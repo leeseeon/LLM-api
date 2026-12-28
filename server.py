@@ -168,6 +168,10 @@ def create_task(request: TaskRequest):
     "/tasks/claim",
     dependencies=[Depends(verify_api_key)]
 )
+@app.post(
+    "/tasks/claim",
+    dependencies=[Depends(verify_api_key)]
+)
 def claim_task():
 
     with task_lock:
@@ -187,7 +191,7 @@ def claim_task():
                     "task_id": task["task_id"],
                     "model": task["model"],
                     "prompt": task["prompt"],
-                    "system": task["system_prompt"],
+                    "system_prompt": task["system_prompt"],
                     "claim_token": task["claim_token"]
                 }
 
