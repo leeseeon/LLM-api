@@ -57,12 +57,18 @@ def verify_api_key(
 # ==========================================
 
 class TaskRequest(BaseModel):
+
     prompt: str = Field(
         min_length=1,
         max_length=32000
     )
+
     model: str = "qwen3:4b"
 
+    system_prompt: str = Field(
+        default="너는 유용한 AI Assistant이다.",
+        max_length=8000
+    )
 
 class TaskResult(BaseModel):
     claim_token: str
@@ -139,6 +145,7 @@ def create_task(request: TaskRequest):
             "task_id": task_id,
             "model": request.model,
             "prompt": request.prompt,
+            "system_prompt": request.system_prompt,
             "status": "pending",
             "response": None,
             "error": None,
@@ -180,6 +187,7 @@ def claim_task():
                     "task_id": task["task_id"],
                     "model": task["model"],
                     "prompt": task["prompt"],
+                    "system": task["system_prompt"],
                     "claim_token": task["claim_token"]
                 }
 
